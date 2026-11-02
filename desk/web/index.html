@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drift</title>
+  <link rel="icon" type="image/png" href="/apps/drift/icon">
+  <link rel="stylesheet" href="/apps/drift/style.css">
+</head>
+<body>
+  <canvas id="c2d"></canvas>
+  <canvas id="cgl"></canvas>
+  <div id="fade"></div>
+  <div id="clock" class="clock" hidden><span id="time"></span><span id="ship"></span></div>
+  <div id="ui" class="ui">
+    <div class="bar">
+      <button id="prev" title="previous (←)" aria-label="previous">‹</button>
+      <div class="now"><b id="name"></b><span id="blurb"></span></div>
+      <button id="next" title="next (→)" aria-label="next">›</button>
+      <span class="sep"></span>
+      <button id="play" title="pause or resume the cycle (space)">pause</button>
+      <select id="every" title="time per scene">
+        <option value="30">30 s</option><option value="60">1 min</option><option value="180">3 min</option><option value="600">10 min</option><option value="0">stay</option>
+      </select>
+      <button id="shuffle" title="shuffle the order">shuffle</button>
+      <button id="clockbtn" title="clock overlay (c)">clock</button>
+      <button id="full" title="fullscreen (f)">fullscreen</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="keys">← → switch · space pause · f fullscreen · c clock · h hide this</div>
+  </div>
+  <script src="/apps/drift/sigil.js"></script>
+  <script src="/apps/drift/app.js"></script>
+</body>
+</html>
