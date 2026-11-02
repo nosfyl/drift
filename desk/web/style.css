@@ -39,3 +39,4 @@ body.idle .ui, body.hideui .ui { opacity: 0; transform: translate(-50%, 10px); p
   .sep { display: none; }
   .keys { display: none; }
 }
+.clock { top: 30px; bottom: auto; }
