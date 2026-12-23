@@ -1,9 +1,9 @@
 :~  title+'Drift'
     info+'Screensavers for your ship: warp fields, aurora shaders, sigil kaleidoscopes, @p rain and more.'
     color+0x12.1024
-    image+'https://raw.githubusercontent.com/itsTylerIRL/drift/main/desk/web/icon.png'
-    version+[1 0 1]
-    website+'https://github.com/itsTylerIRL/drift'
+    image+'https://raw.githubusercontent.com/nosfyl/drift/main/desk/web/icon.png'
+    version+[1 0 2]
+    website+'https://github.com/nosfyl/drift'
     license+'MIT'
     base+'drift'
     site+/apps/drift

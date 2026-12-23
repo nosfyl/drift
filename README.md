@@ -44,7 +44,7 @@ The page asks the browser to keep the screen awake while it's open. Your choices
 
 ### In Vantage
 
-[Vantage](https://github.com/itsTylerIRL/vantage) uses Drift as its screensaver: once you pick a time in Vantage's Settings, it comes up when you've been away, with your timing, shuffle and clock, and any key or movement ends it. The screen can still go to sleep as usual.
+[Vantage](https://github.com/nosfyl/vantage) uses Drift as its screensaver: once you pick a time in Vantage's Settings, it comes up when you've been away, with your timing, shuffle and clock, and any key or movement ends it. The screen can still go to sleep as usual.
 
 ## Install
 
