@@ -1,6 +1,9 @@
 // Drift — screensavers for your ship.
 const $ = (id) => document.getElementById(id);
 const TAU = Math.PI * 2;
+// ?saver: someone else's screensaver (Vantage shows us when you're away). no controls,
+// nothing saved, and the screen may go to sleep as it normally would
+const SAVER = new URLSearchParams(location.search).has('saver');
 const rand = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
 const pick = (xs) => xs[Math.floor(Math.random() * xs.length)];
 
@@ -390,6 +393,7 @@ function toggleFull() { document.fullscreenElement ? document.exitFullscreen() :
 $('full').onclick = toggleFull;
 
 addEventListener('keydown', (e) => {
+  if (SAVER) return;
   if (e.target.closest('select')) return;
   if (e.key === 'ArrowRight') go(idx + 1);
   else if (e.key === 'ArrowLeft') go(idx - 1);
@@ -403,7 +407,7 @@ addEventListener('keydown', (e) => {
 
 // hide the cursor and controls when nothing's moving
 let idleT = 0;
-function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 3000); }
+function wake() { if (SAVER) return document.body.classList.add('idle'); document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 3000); }
 ['mousemove', 'pointerdown', 'touchstart'].forEach((ev) => addEventListener(ev, wake, { passive: true }));
 
 // clock
@@ -412,13 +416,14 @@ fetch('/~/host', { credentials: 'include' }).then((r) => r.text()).then((p) => {
 
 // keep the screen awake while a screensaver is showing
 let lock = null;
-async function keepAwake() { try { if (!lock && !document.hidden && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => (lock = null)); } } catch {} }
+async function keepAwake() { if (SAVER) return; try { if (!lock && !document.hidden && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => (lock = null)); } } catch {} }
 document.addEventListener('visibilitychange', keepAwake);
 
 // ---------------------------------------------------------------- settings (kept on your ship)
 
 let saveT = 0;
 function save() {
+  if (SAVER) return;
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     const body = JSON.stringify({ scene: order[idx], every, playing, shuffled, clockOn });
@@ -434,6 +439,7 @@ function save() {
     setPlay(saved.playing ?? true); setShuffle(!!saved.shuffled); setClock(!!saved.clockOn);
     const i = order.indexOf(saved.scene); if (i >= 0) idx = i;
   } else $('every').value = '60';
+  if (SAVER) { setPlay(true); if (every) idx = Math.floor(Math.random() * order.length); } // unless they chose to stay on one
   start(usable.find((s) => s.id === order[idx]));
   $('fade').style.opacity = 0;
   wake(); keepAwake(); loop();

@@ -42,6 +42,10 @@ The controls and cursor disappear after three seconds without mouse movement. Mo
 
 The page asks the browser to keep the screen awake while it's open. Your choices (scene, timing, shuffle, clock) are saved on your ship, so they follow you to any browser.
 
+### In Vantage
+
+[Vantage](https://github.com/itsTylerIRL/vantage) uses Drift as its screensaver: once you pick a time in Vantage's Settings, it comes up when you've been away, with your timing, shuffle and clock, and any key or movement ends it. The screen can still go to sleep as usual.
+
 ## Install
 
 From your ship's dojo:
