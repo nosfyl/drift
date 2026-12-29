@@ -4,7 +4,7 @@
 ::    GET  /apps/drift/api/settings   -> the saved json, or null
 ::    POST /apps/drift/api/settings   <- any json up to 4 kB
 ::
-/+  default-agent, dbug, server
+/+  default-agent, dbug, server, fresh
 |%
 +$  versioned-state  $%(state-0)
 +$  state-0  [%0 settings=(unit @t)]
@@ -28,7 +28,9 @@
   ^-  (quip card _this)
   ?.  ?=(%handle-http-request mark)  (on-poke:def mark vase)
   =+  !<([eyre-id=@ta req=inbound-request:eyre] vase)
-  =/  give  (cury give-simple-payload:app:server eyre-id)
+  =/  give
+    |=  p=simple-payload:http
+    (give-simple-payload:app:server eyre-id (~(send fresh bowl req) p))
   ?.  authenticated.req
     [(give (login-redirect:gen:server request.req)) this]
   =/  site=(list @t)
