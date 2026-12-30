@@ -36,6 +36,7 @@
   =/  site=(list @t)
     =/  s  site:(parse-request-line:server url.request.req)
     ?.(?=([%apps %drift *] s) ~ t.t.s)
+  =?  site  ?=([%$ ~] site)  ~  ::  /apps/drift/ is the front page too (Glurff asks for it)
   =/  file
     |=  =path
     ^-  octs
